@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>James Smith TDEE Calculator – How It Works & How to Use</title>
+<meta name="description" content="Use the James Smith TDEE Calculator to calculate daily calorie needs. Learn how it works, how to use it, and plan fat loss or muscle gain easily.">
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f4f6f8;
+  margin:0;
+  color:#333;
+}
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+.hero{
+  background:linear-gradient(135deg,#0073e6,#004a99);
+  color:#fff;
+  padding:35px;
+  border-radius:12px;
+  text-align:center;
+}
+.calculator, .content{
+  background:#fff;
+  padding:25px;
+  border-radius:12px;
+  margin-top:25px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+label{
+  font-weight:bold;
+  display:block;
+  margin-top:10px;
+}
+input, select{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+}
+button{
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  background:#0073e6;
+  color:#fff;
+  border:none;
+  font-size:16px;
+  cursor:pointer;
+}
+button:hover{
+  background:#005bb5;
+}
+.result{
+  margin-top:15px;
+  background:#eef5ff;
+  padding:12px;
+  font-weight:bold;
+}
+a{
+  color:#0073e6;
+  font-weight:bold;
+  text-decoration:none;
+}
+footer{
+  text-align:center;
+  margin-top:30px;
+  font-size:14px;
+  color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="hero">
+    <h1>James Smith TDEE Calculator</h1>
+    <p>Calculate your daily calorie needs and understand how your body burns energy</p>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="calculator">
+    <h2>Calculate Your TDEE</h2>
+
+    <label>Age</label>
+    <input type="number" id="age">
+
+    <label>Gender</label>
+    <select id="gender">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+    <label>Weight (kg)</label>
+    <input type="number" id="weight">
+
+    <label>Height (cm)</label>
+    <input type="number" id="height">
+
+    <label>Activity Level</label>
+    <select id="activity">
+      <option value="1.2">Sedentary (Little or no exercise)</option>
+      <option value="1.375">Light (1–3 days/week)</option>
+      <option value="1.55">Moderate (3–5 days/week)</option>
+      <option value="1.725">Active (6–7 days/week)</option>
+      <option value="1.9">Very Active</option>
+    </select>
+
+    <button onclick="calculateTDEE()">Calculate TDEE</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <h2>What Is the James Smith TDEE Calculator?</h2>
+    <p>
+      The <strong>James Smith TDEE Calculator</strong> is a simple yet powerful tool
+      designed to estimate how many calories your body burns in a full day.
+      This number is known as your <strong>Total Daily Energy Expenditure (TDEE)</strong>.
+    </p>
+
+    <p>
+      Whether your goal is weight loss, muscle gain, or maintaining your current
+      body weight, knowing your TDEE helps you make smarter nutrition decisions.
+    </p>
+
+    <p>
+      You can also try the official version here:
+      <a href="https://jamessmithcalculators.co.uk/" target="_blank">
+        James Smith Tdee Calculator
+      </a>
+    </p>
+
+    <h3>How Does the Calculator Work?</h3>
+    <p>
+      The calculator first estimates your <strong>Basal Metabolic Rate (BMR)</strong>,
+      which is the number of calories your body needs to function at rest.
+      It then multiplies this value by your selected activity level to calculate
+      your TDEE.
+    </p>
+
+    <h3>How to Use the James Smith Calculator</h3>
+    <ol>
+      <li>Enter your age, weight, and height</li>
+      <li>Select your gender</li>
+      <li>Choose the activity level that matches your lifestyle</li>
+      <li>Click the calculate button to see your daily calorie needs</li>
+    </ol>
+
+    <h3>How to Use Your TDEE Result</h3>
+    <ul>
+      <li><strong>Maintain weight:</strong> Eat around your TDEE</li>
+      <li><strong>Lose fat:</strong> Eat fewer calories than your TDEE</li>
+      <li><strong>Gain muscle:</strong> Eat more calories than your TDEE</li>
+    </ul>
+
+    <p>
+      For best results, recalculate your TDEE whenever your weight or activity
+      level changes.
+    </p>
+  </div>
+
+  <footer>
+    © 2026 James Smith Calculator Guide | Informational Purpose Only
+  </footer>
+
+</div>
+
+<script>
+function calculateTDEE() {
+  const age = document.getElementById("age").value;
+  const gender = document.getElementById("gender").value;
+  const weight = document.getElementById("weight").value;
+  const height = document.getElementById("height").value;
+  const activity = document.getElementById("activity").value;
+
+  if (!age || !weight || !height) {
+    document.getElementById("result").innerText = "Please fill all fields correctly.";
+    return;
+  }
+
+  let bmr;
+  if (gender === "male") {
+    bmr = 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * age);
+  } else {
+    bmr = 447.593 + (9.247 * weight) + (3.098 * height) - (4.330 * age);
+  }
+
+  const tdee = Math.round(bmr * activity);
+
+  document.getElementById("result").innerHTML =
+    "Your estimated TDEE is <strong>" + tdee + "</strong> calories per day.";
+}
+</script>
+
+</body>
+</html>
